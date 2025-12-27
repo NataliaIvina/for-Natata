@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Для Нататы 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffe3f0, #fffafc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: white;
+      border-radius: 25px;
+      padding: 25px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    h1 {
+      color: #ff5fa2;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #888;
+      margin-bottom: 15px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 18px;
+      margin: 15px 0;
+    }
+
+    .wish {
+      font-size: 18px;
+      color: #444;
+      line-height: 1.5;
+      margin-bottom: 15px;
+    }
+
+    .date {
+      font-size: 14px;
+      color: #999;
+      margin-bottom: 15px;
+    }
+
+    button {
+      background: #ff5fa2;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 12px 18px;
+      font-size: 15px;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    button:hover {
+      background: #ff3f90;
+    }
+
+    .music-btn {
+      background: #ffd1e6;
+      color: #ff3f90;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Натата 💕</h1>
+  <div class="subtitle">Это маленькое место заботы для тебя</div>
+
+  <img id="image" src="" alt="милое изображение">
+
+  <div class="wish" id="wish"></div>
+  <div class="date" id="date"></div>
+
+  <button onclick="newWish()">💌 Ещё одно пожелание</button>
+  <button class="music-btn" onclick="toggleMusic()">🎵 Музыка</button>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_2f4c02b7df.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const wishes = [
+    "Пусть этот день будет мягким, тёплым и добрым к тебе 🤍",
+    "Желаю тебе сегодня чувствовать себя любимой и нужной 💕",
+    "Пусть даже маленькие радости сегодня будут большими для сердца ✨",
+    "Ты заслуживаешь всего самого светлого. Всегда 🌸",
+    "Пусть у тебя будет время для себя и для счастья ☁️",
+    "Желаю, чтобы сегодня мир улыбался тебе в ответ 🌈",
+    "Пусть всё сложится лучше, чем ты ожидаешь 💖",
+    "Ты очень ценная. Просто знай это 🫶",
+    "Пусть сегодня будет меньше тревог и больше улыбок 🌷",
+    "Желаю тебе спокойствия, уюта и тепла внутри ☕"
+  ];
+
+  const images = [
+    "https://i.imgur.com/9Xg4Y5O.jpg",
+    "https://i.imgur.com/WvY8KcH.jpg",
+    "https://i.imgur.com/1ZQZ1ZB.jpg",
+    "https://i.imgur.com/qkdpN.jpg",
+    "https://i.imgur.com/4AiXzf8.jpg"
+  ];
+
+  const today = new Date();
+  const index = today.getDate() % wishes.length;
+
+  function showWish(i) {
+    document.getElementById("wish").textContent = wishes[i];
+    document.getElementById("image").src =
+      images[Math.floor(Math.random() * images.length)];
+  }
+
+  showWish(index);
+
+  document.getElementById("date").textContent =
+    today.toLocaleDateString("ru-RU", { day: 'numeric', month: 'long', year: 'numeric' });
+
+  function newWish() {
+    const randomIndex = Math.floor(Math.random() * wishes.length);
+    showWish(randomIndex);
+  }
+
+  const music = document.getElementById("music");
+  let playing = false;
+
+  function toggleMusic() {
+    if (playing) {
+      music.pause();
+    } else {
+      music.play();
+    }
+    playing = !playing;
+  }
+</script>
+
+</body>
+</html>
